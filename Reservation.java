@@ -2,7 +2,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.time.temporal.ChronoUnit;
 
-
 public class Reservation {
 
     private int reservationId;
@@ -13,10 +12,9 @@ public class Reservation {
     private LocalDate startDate;
     private LocalDate endDate;
     private String status;
-    private static int nextReservationId = 1;
 
     public Reservation(int reservationId, Customer customer, Vehicle vehicle,
-                       RentalService rentalService, LocalDate startDate, LocalDate endDate) {
+            RentalService rentalService, LocalDate startDate, LocalDate endDate) {
         this.reservationId = reservationId;
         this.customer = customer;
         this.vehicle = vehicle;
@@ -25,7 +23,6 @@ public class Reservation {
         this.endDate = endDate;
         this.additionalServices = new ArrayList<>();
         this.status = "PENDING";
-        nextReservationId++;
     }
 
     public int getReservationId() {
@@ -60,16 +57,13 @@ public class Reservation {
         return status;
     }
 
-   
     public int calculateDays() {
         return (int) ChronoUnit.DAYS.between(startDate, endDate);
     }
 
- 
     public double calculateTotal() {
         int days = calculateDays();
 
-        
         double total = vehicle.calculateRentalCost(days);
 
         for (AdditionalService service : additionalServices) {
